@@ -8,8 +8,8 @@ type SearchType = {
   endDate: Date;
   setSearch: (
     location: string,
-    childCount: number,
     adultCount: number,
+    childCount: number,
     startDate: Date,
     endDate: Date,
   ) => void;
@@ -18,7 +18,7 @@ type SearchType = {
 export const SearchContext = createContext<SearchType | undefined>(undefined);
 
 export const useSearchContext = () => {
-    const searchContext = useContext(SearchContext);
+  const searchContext = useContext(SearchContext);
 
-    return searchContext as SearchType
-}
+  return searchContext as SearchType;
+};

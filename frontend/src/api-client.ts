@@ -169,3 +169,32 @@ export const searchHotel = async (
 
   return res.json();
 };
+
+export const detailHotel = async (id:string):Promise<HotelType> => {
+  const res = await fetch(`${API_URL}/api/search/detail/${id}`);
+
+  if(!res.ok){
+    throw new Error("Something went wrong please try again");
+  }
+
+  return res.json();
+};
+
+export const ifiniteHotels = async (hotelId?:string, limit:number = 10) => {
+  const res = await fetch(`${API_URL}/api/hotels`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      lastId: hotelId,
+      limit:limit
+    })
+  })
+
+  if(!res.ok){
+    throw new Error("Error in fetching hotels infinite");
+  }
+
+  return res.json();
+}

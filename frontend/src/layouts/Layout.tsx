@@ -9,11 +9,11 @@ interface Props {
 
 const Layout  = ({children} : Props) => {
     return(
-        <div className="flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-screen bg-stone-50">
             <Header/>
             <Hero/>
             <SearchBar/>
-             <div className="w-14/15 mx-auto flex-1 py-6">
+             <div className="w-14/15 mx-auto flex-1 py-6 ">
                 {children}
              </div>
             <Footer/>

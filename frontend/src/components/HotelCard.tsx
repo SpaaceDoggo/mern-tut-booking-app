@@ -55,10 +55,10 @@ function HotelCard({ data }: Props) {
             )}
           </div>
           <div className="flex flex-col items-start">
-            <p className="font-medium">${data.price} per night</p>
+            <p className="font-medium">&#8369;{data.price} per night</p>
 
             <Link
-              to={`/detail/${data._id}`}
+              to={`/details/${data._id}`}
               className="py-2 px-4 bg-blue-500 text-white font-medium rounded-md"
             >
               View hotel

@@ -6,6 +6,7 @@ import userRoute from "./routes/user.js";
 import userAuth from "./routes/auth.js";
 import userHotels from './routes/my-hotel.js';
 import searchHotels from './routes/search-hotel.js'
+import getHotels from './routes/hotels.js';
 import cookieParser from "cookie-parser";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,6 +39,7 @@ app.use('/api/auth', userAuth);
 app.use('/api/user', userRoute);
 app.use('/api/my-hotels', userHotels);
 app.use('/api/search', searchHotels)
+app.use('/api/hotels', getHotels);
 
 app.get("/{*any}", (req, res) => {
   res.sendFile(path.join(dirname, "../../frontend/dist/index.html"));

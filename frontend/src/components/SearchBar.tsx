@@ -20,18 +20,21 @@ const SearchBar = () => {
   const navigate = useNavigate();
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
-    console.log("first")
+    console.log("first22")
     event.preventDefault();
-    setSearch(loc, childNum, adultNum, startDt, endDt);
+    setSearch(loc, adultNum, childNum, startDt, endDt);
+
     navigate("/search");
   };
 
   const handleClearBtn = () => {
+    setSearch("", 1, 0, new Date(), new Date());
     setAdultCount(1)
     setChildCount(0);
     setLocation("");
     setStartDate(new Date());
     setEndDate(new Date());
+    console.log("CLEARED")
   };
 
   return (

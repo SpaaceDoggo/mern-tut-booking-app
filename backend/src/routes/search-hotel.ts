@@ -1,6 +1,8 @@
 import { Router, type Request, type Response } from "express";
 import Hotel from "../models/Hotels.js";
 import type { HotelPagination } from "../shared/types.js";
+import { check, validationResult } from "express-validator";
+
 
 const router = Router();
 
@@ -53,6 +55,33 @@ router.get("/", async (req: Request, res: Response) => {
   }
 });
 
+router.get("/detail/:id", [
+  check('id').notEmpty().withMessage("Hotel id is required")
+], async (req: Request, res: Response) => {
+  const error = validationResult(req);
+  
+  if(!error.isEmpty()){
+    return res.status(400).json({
+      message: error.array()
+    })
+  }
+
+  try {
+    const id = req.params.id;
+
+    const hotel = await Hotel.findById(id);
+    console.log("natawag", id)
+
+    console.log(hotel);
+    res.status(200).json(hotel);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      message: "Server error"
+    })
+  }
+});
+
 function constructQueryParams(queries: any) {
   const queryParams: any = {};
 
@@ -84,11 +113,9 @@ function constructQueryParams(queries: any) {
   }
 
   if (queries.types) {
-    console.log(queries.types)
+    console.log(queries.types);
     queryParams.type = {
-      $in: Array.isArray(queries.types)
-        ? queries.types
-        : [queries.types],
+      $in: Array.isArray(queries.types) ? queries.types : [queries.types],
     };
   }
 

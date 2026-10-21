@@ -2,7 +2,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { useAppContext } from "../context/AppContext";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as apiClient from '../api-client';
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 export type LoginForm = {
   email: string;
   password: string;
@@ -11,6 +11,7 @@ const Login = () => {
   const { showToast, setUserId } = useAppContext();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const location = useLocation();
 
   const {
     register,
@@ -28,7 +29,12 @@ const Login = () => {
         type: 'SUCCESS'
       })
       queryClient.invalidateQueries({queryKey: ['cookieValidation']})
-      navigate('/');
+      if(location.state?.from){
+        navigate(location.state.from);
+      } else {
+        navigate('/');
+      }
+      
     },
     onError: (error:Error) => {
       console.log(error.message);

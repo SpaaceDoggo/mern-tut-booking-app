@@ -8,6 +8,9 @@ import { useEffect } from "react";
 import MyHotel from "./pages/MyHotel";
 import EditHotel from "./pages/EditHotel";
 import Search from "./pages/Search";
+import Hotel from "./pages/Hotel";
+import HomePage from "./pages/HomePage";
+
 
 function App() {
   const { isLogin, isAuthLoading } = useAppContext();
@@ -22,7 +25,9 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Layout>Home Page</Layout>} />
+        <Route path="/" element={<Layout>
+          <HomePage/>
+        </Layout>} />
 
         <Route
           path="/search"
@@ -31,6 +36,16 @@ function App() {
               <Search />
             </Layout>
           }
+        />
+
+
+        <Route
+         path="/details/:id"
+         element={
+          <Layout>
+            <Hotel/>
+          </Layout>
+         }
         />
 
         <Route

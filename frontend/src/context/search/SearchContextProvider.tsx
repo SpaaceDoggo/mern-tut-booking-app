@@ -6,11 +6,21 @@ type Props = {
   children: React.ReactNode;
 };
 const SearchContextProvider = ({ children }: Props) => {
-  const [adultCount, setAdultCount] = useState<number>(1);
-  const [childCount, setChildCount] = useState<number>(0);
-  const [location, setLocation] = useState<string>("");
-  const [startDate, setStartDate] = useState<Date>(new Date());
-  const [endDate, setEndDate] = useState<Date>(new Date());
+  const [adultCount, setAdultCount] = useState<number>(() =>
+    parseInt(sessionStorage.getItem("adultCount") || "1"),
+  );
+  const [childCount, setChildCount] = useState<number>(() =>
+    parseInt(sessionStorage.getItem("childCount") || "0"),
+  );
+  const [location, setLocation] = useState<string>(
+    () => sessionStorage.getItem("location") || "",
+  );
+  const [startDate, setStartDate] = useState<Date>(
+    () => new Date(sessionStorage.getItem("startDate") || new Date()),
+  );
+  const [endDate, setEndDate] = useState<Date>(
+    new Date(sessionStorage.getItem("endDate") || new Date()),
+  );
 
   const setSearch = (
     location: string,
@@ -24,6 +34,12 @@ const SearchContextProvider = ({ children }: Props) => {
     setStartDate(startDate);
     setEndDate(endDate);
     setLocation(location);
+
+    sessionStorage.setItem('adultCount', adultCount.toString());
+    sessionStorage.setItem('childCount', childCount.toString());
+    sessionStorage.setItem("startDate", startDate.toISOString());
+    sessionStorage.setItem('endDate', endDate.toISOString());
+    sessionStorage.setItem('location', location);
   };
 
   return (

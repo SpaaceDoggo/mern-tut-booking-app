@@ -33,7 +33,7 @@ const Logout = () => {
     }
     return(
         <button 
-         className="bg-white px-2 py-1 font-bold text-blue-500 rounded-sm"
+         className="px-2 py-1 inline-block rounded-sm text-md font-bold bg-[#579bf7] text-white hover:scale-95 active:scale-105   transition-all duration-150"
          onClick={onClick}>
             Logout
         </button>

@@ -7,24 +7,24 @@ const Header = () => {
 
   if (isAuthLoading) {
     return (
-      <header className="bg-blue-700 p-6">
+      <header className="bg-white  p-6">
         <div className="container mx-auto flex items-center justify-center"></div>
       </header>
     );
   }
 
   return (
-    <header className="bg-blue-700 p-6">
+    <header className="bg-white p-6">
       <div className="container mx-auto flex items-center justify-between">
-        <span className="text-lg sm:text-2xl font-bold text-white">
+        <span className="text-lg sm:text-2xl font-bold text-[#579bf7]">
           MernHolidays.com
         </span>
         {isLogin ? (
           <div className="space-x-8">
-            <Link to={"/idkk"} className="px-2 py-1 rounded-sm text-md font-bold text-white hover:bg-white hover:text-blue-700 transition-all duration-150">
+            <Link to={"/idkk"} className="px-2 py-1 inline-block rounded-sm text-md font-bold bg-[#579bf7] text-white hover:scale-95 active:scale-105   transition-all duration-150">
               My Bookings
             </Link>
-            <Link to={"/my-hotels"} className="px-2 py-1 rounded-sm text-md font-bold text-white hover:bg-white hover:text-blue-700 transition-all duration-150">
+            <Link to={"/my-hotels"} className="px-2 py-1 inline-block rounded-sm text-md font-bold bg-[#579bf7] text-white hover:scale-95 active:scale-105   transition-all duration-150">
               My Hotels
             </Link>
             <Logout />
@@ -32,7 +32,7 @@ const Header = () => {
         ) : (
           <div className="space-x-5">
             <Link to={"/register"}>
-              <button className="bg-white text-blue-700 px-3 py-1 rounded-sm text-sm md:text-base font-medium hover:bg-white/75 active:scale-95 transition-all duration-150 cursor-pointer">
+              <button className="px-2 py-1 inline-block rounded-sm text-md font-bold bg-[#579bf7] text-white hover:scale-95 active:scale-105   transition-all duration-150">
                 Sign up
               </button>
             </Link>

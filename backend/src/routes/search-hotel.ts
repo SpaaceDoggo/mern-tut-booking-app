@@ -7,7 +7,7 @@ import { check, validationResult } from "express-validator";
 const router = Router();
 
 router.get("/", async (req: Request, res: Response) => {
-  console.log("test/seardch");
+
   const limit = 5;
   const page = parseInt(
     req.query?.pagination ? req.query?.pagination.toString() : "1",
@@ -37,7 +37,7 @@ router.get("/", async (req: Request, res: Response) => {
       .skip(skip);
 
     const total = await Hotel.find(query).countDocuments();
-    console.log(query);
+
     const response: HotelPagination = {
       data: hotel,
       pagination: {
@@ -70,9 +70,7 @@ router.get("/detail/:id", [
     const id = req.params.id;
 
     const hotel = await Hotel.findById(id);
-    console.log("natawag", id)
 
-    console.log(hotel);
     res.status(200).json(hotel);
   } catch (error) {
     console.log(error);
@@ -113,14 +111,13 @@ function constructQueryParams(queries: any) {
   }
 
   if (queries.types) {
-    console.log(queries.types);
+  
     queryParams.type = {
       $in: Array.isArray(queries.types) ? queries.types : [queries.types],
     };
   }
 
   if (queries.stars) {
-    console.log(queries.stars);
     const ratings = Array.isArray(queries.stars)
       ? queries.stars.map((star: string) => parseInt(star))
       : parseInt(queries.stars);

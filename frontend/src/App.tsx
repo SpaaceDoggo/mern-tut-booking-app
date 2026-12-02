@@ -10,7 +10,7 @@ import EditHotel from "./pages/EditHotel";
 import Search from "./pages/Search";
 import Hotel from "./pages/Hotel";
 import HomePage from "./pages/HomePage";
-
+import OrderConfirmation from "./pages/OrderConfirmation";
 
 function App() {
   const { isLogin, isAuthLoading } = useAppContext();
@@ -25,9 +25,14 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Layout>
-          <HomePage/>
-        </Layout>} />
+        <Route
+          path="/"
+          element={
+            <Layout>
+              <HomePage />
+            </Layout>
+          }
+        />
 
         <Route
           path="/search"
@@ -38,14 +43,13 @@ function App() {
           }
         />
 
-
         <Route
-         path="/details/:id"
-         element={
-          <Layout>
-            <Hotel/>
-          </Layout>
-         }
+          path="/details/:id"
+          element={
+            <Layout>
+              <Hotel />
+            </Layout>
+          }
         />
 
         <Route
@@ -94,6 +98,19 @@ function App() {
             isLogin ? (
               <Layout>
                 <EditHotel />
+              </Layout>
+            ) : (
+              <Navigate to={"/"} />
+            )
+          }
+        />
+
+        <Route
+          path="/order-confirmation"
+          element={
+            isLogin ? (
+              <Layout>
+                <OrderConfirmation />
               </Layout>
             ) : (
               <Navigate to={"/"} />

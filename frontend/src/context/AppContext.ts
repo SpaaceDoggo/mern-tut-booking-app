@@ -1,3 +1,4 @@
+import type { Stripe } from "@stripe/stripe-js"
 import { createContext, useContext } from "react"
 
 export type ToastType = {
@@ -11,6 +12,7 @@ type AppContext = {
     userId: string
     setUserId: (id:string) => void
     isAuthLoading: boolean
+    stripePromise: Promise<Stripe | null>
 }
 
 export const AppContext = createContext<AppContext | undefined>(undefined);

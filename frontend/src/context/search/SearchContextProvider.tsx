@@ -6,6 +6,8 @@ type Props = {
   children: React.ReactNode;
 };
 const SearchContextProvider = ({ children }: Props) => {
+  const date = new Date();
+
   const [adultCount, setAdultCount] = useState<number>(() =>
     parseInt(sessionStorage.getItem("adultCount") || "1"),
   );
@@ -16,10 +18,10 @@ const SearchContextProvider = ({ children }: Props) => {
     () => sessionStorage.getItem("location") || "",
   );
   const [startDate, setStartDate] = useState<Date>(
-    () => new Date(sessionStorage.getItem("startDate") || new Date()),
+    () => new Date(sessionStorage.getItem("startDate") || date),
   );
   const [endDate, setEndDate] = useState<Date>(
-    new Date(sessionStorage.getItem("endDate") || new Date()),
+    new Date(sessionStorage.getItem("endDate") || date.setDate(date.getDate() + 1)),
   );
 
   const setSearch = (

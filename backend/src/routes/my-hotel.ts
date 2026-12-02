@@ -70,7 +70,6 @@ router.post(
       const uploadPromises = imageFiles.map(async (img) => {
         const b64 = Buffer.from(img.buffer).toString("base64");
         const imgURI = "data:" + img.mimetype + ";base64," + b64;
-        console.log("test1");
         const res = await cloudinary.v2.uploader.upload(imgURI, {
           folder: "hotelImgs",
         });
@@ -84,7 +83,6 @@ router.post(
         publicId: res.public_id,
         url: res.url,
       }));
-      console.log("TEST");
       newHotel.userId = req.userId;
 
       const hotel = await Hotel.create(newHotel);
@@ -102,7 +100,6 @@ router.post(
 
 router.get("/get-hotels", verifyToken, async (req: Request, res: Response) => {
   try {
-    console.log("RESTRT")
     const myHotels = await Hotel.find({ userId: req.userId });
     res.json(myHotels);
   } catch (error) {

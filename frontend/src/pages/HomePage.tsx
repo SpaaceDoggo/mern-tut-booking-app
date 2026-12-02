@@ -14,40 +14,43 @@ const HomePage = () => {
     queryFn: () => apiClient.ifiniteHotels(lastId, limit),
   });
 
-  const detectScroll = () => {
-    const scrolled = Math.ceil(window.innerHeight + window.scrollY);
-    const isAtBottom = scrolled >= document.documentElement.scrollHeight - 100;
+  const onScroll = () => {
+    const screenHeight = Math.ceil(window.innerHeight + window.scrollY);
+    const bottom = document.documentElement.scrollHeight - 100;
+
+    const isAtBottom = screenHeight >= bottom;
 
     if (isAtBottom && !isFetching && hotel?.data.length > 0) {
-      const nextLastId = hotel.data.at(-1)?._id;
+      console.log("bottom");
+      const nextCursor = hotel.data.at(-1)._id;
 
-      if (nextLastId && nextLastId !== lastId) {
-        setLastId(nextLastId);
+      if (nextCursor !== lastId) {
+        setLastId(nextCursor);
       }
     }
   };
 
   useEffect(() => {
-    window.addEventListener("scroll", detectScroll, {
-      passive: true,
-    });
-
-    return () => window.removeEventListener("scroll", detectScroll);
-  }, [lastId, isFetching, hotel]);
-
-  useEffect(() => {
     if (hotel) {
       setCollectedHotels((prev) => {
-        const existingIds = new Set(prev.map((h) => h._id));
+        const hotelIds = prev.map((hotel) => hotel._id);
 
         const newHotels = hotel.data.filter(
-          (d: HotelType) => !existingIds.has(d._id),
+          (hotel: HotelType) => !hotelIds.includes(hotel._id),
         );
 
         return [...prev, ...newHotels];
       });
     }
   }, [hotel]);
+
+  useEffect(() => {
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [lastId, isFetching, hotel]);
 
   return (
     <div className="">
@@ -66,8 +69,11 @@ const HomePage = () => {
             <div className="text-xs md:text-sm">
               <p className="font-medium">{data.name}</p>
               <div className="flex items-center gap-2 text-gray-600">
-                <p className="flex items-center gap-1"><MapPin className="h-3 w-3"/>{data.city}</p>
-                <p >&#x20B1;{data.price} per night.</p>
+                <p className="flex items-center gap-1">
+                  <MapPin className="h-3 w-3" />
+                  {data.city}
+                </p>
+                <p>&#x20B1;{data.price} per night.</p>
               </div>
             </div>
           </div>

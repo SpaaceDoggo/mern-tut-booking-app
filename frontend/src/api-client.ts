@@ -3,7 +3,9 @@ import type { RegisterFormData } from "./pages/Register";
 import type {
   HotelPagination,
   HotelType,
+  PaymentItentResponse,
 } from "../../backend/src/shared/types";
+import type { BookingFormData } from "./components/OrderConfirmationForm";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL || "";
 export const register = async (data: RegisterFormData) => {
@@ -58,6 +60,18 @@ export const login = async (data: LoginForm) => {
   }
 
   return res.userId;
+};
+
+export const getUser = async () => {
+  const req = await fetch(`${API_URL}/api/auth/me`, {
+    credentials: "include",
+  });
+
+  if (!req.ok) {
+    throw new Error("Error getting user");
+  }
+
+  return req.json();
 };
 
 export const logout = async () => {
@@ -170,31 +184,69 @@ export const searchHotel = async (
   return res.json();
 };
 
-export const detailHotel = async (id:string):Promise<HotelType> => {
+export const detailHotel = async (id: string): Promise<HotelType> => {
   const res = await fetch(`${API_URL}/api/search/detail/${id}`);
 
-  if(!res.ok){
+  if (!res.ok) {
     throw new Error("Something went wrong please try again");
   }
 
   return res.json();
 };
 
-export const ifiniteHotels = async (hotelId?:string, limit:number = 10) => {
+export const ifiniteHotels = async (hotelId?: string, limit: number = 10) => {
   const res = await fetch(`${API_URL}/api/hotels`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json'
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       lastId: hotelId,
-      limit:limit
-    })
-  })
+      limit: limit,
+    }),
+  });
 
-  if(!res.ok){
+  if (!res.ok) {
     throw new Error("Error in fetching hotels infinite");
   }
 
   return res.json();
+};
+
+export const createPaymentIntent = async (
+  hotelId: string,
+  totalOfNights: number,
+): Promise<PaymentItentResponse> => {
+  const res = await fetch(
+    `${API_URL}/api/hotels/${hotelId}/booking/payment-intent`,
+    { 
+      method: 'POST',
+      credentials: "include",
+      body: JSON.stringify({ totalOfNights }),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+
+  if(!res.ok){
+    throw new Error("Error in creating payment intent");
+  }
+
+  return res.json();
+};
+
+export const createBooking = async (formData: BookingFormData) => {
+  const res = await fetch(`${API_URL}/api/hotels/${formData.hotelId}/booking/payment-confirmation`, {
+    method: 'POST',
+    credentials: 'include',
+    headers:{
+      "Content-Type": 'application/json'
+    },
+    body: JSON.stringify(formData)
+  })
+
+  if(!res.ok){
+    throw new Error("Error in creating booking");
+  }
 }

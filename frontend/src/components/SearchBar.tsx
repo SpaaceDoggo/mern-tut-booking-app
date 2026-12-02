@@ -15,6 +15,8 @@ const SearchBar = () => {
   const [endDt, setEndDate] = useState<Date>(endDate);
 
   const minDate = new Date();
+  const minEndDate = new Date(minDate)
+  minEndDate.setDate(minEndDate.getDate() + 1);
   const maxDate = new Date();
   maxDate.setFullYear(maxDate.getFullYear() + 1);
   const navigate = useNavigate();
@@ -28,12 +30,12 @@ const SearchBar = () => {
   };
 
   const handleClearBtn = () => {
-    setSearch("", 1, 0, new Date(), new Date());
+    setSearch("", 1, 0, new Date(), minEndDate);
     setAdultCount(1)
     setChildCount(0);
     setLocation("");
     setStartDate(new Date());
-    setEndDate(new Date());
+    setEndDate(minEndDate);
     console.log("CLEARED")
   };
 
@@ -111,7 +113,7 @@ const SearchBar = () => {
           selectsStart
           startDate={startDt}
           endDate={endDt}
-          minDate={minDate}
+          minDate={minEndDate}
           maxDate={maxDate}
           className="min-w-full p-2 focus:outline-none bg-white rounded-md text-lg"
           wrapperClassName="min-w-full"

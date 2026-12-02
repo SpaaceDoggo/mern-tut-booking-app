@@ -72,6 +72,20 @@ router.post(
   },
 );
 
+router.get('/me', verifyToken, async (req:Request, res:Response) => {
+  const userId = req.userId;
+
+  const user = await User.findById(userId).select('-password');
+
+  if(!user){
+    return res.status(401).json({
+      message: "User not found"
+    });
+  };
+
+  res.json(user);
+})
+
 router.post("/validate-cookie", verifyToken, (req: Request, res: Response) => {
   res.status(200).json({ userId: req.userId });
 });

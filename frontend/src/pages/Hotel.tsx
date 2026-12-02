@@ -110,10 +110,11 @@ const Hotel = () => {
 
               <p className="text-base text-gray-500 w-10/12">
                 {hotel.description}
+                
               </p>
             </div>
 
-            <OrderForm price={hotel.price}/>
+            <OrderForm price={hotel.price} loc={hotel.city}/>
         </div>
       </div>
     </div>

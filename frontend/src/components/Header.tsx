@@ -1,9 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAppContext } from "../context/AppContext";
 import Logout from "./Logout";
 
 const Header = () => {
   const { isLogin, isAuthLoading } = useAppContext();
+  const navigate = useNavigate();
+  const goToHome = () => {
+    navigate('/')
+  }
 
   if (isAuthLoading) {
     return (
@@ -16,12 +20,12 @@ const Header = () => {
   return (
     <header className="bg-white p-6">
       <div className="container mx-auto flex items-center justify-between">
-        <span className="text-lg sm:text-2xl font-bold text-[#579bf7]">
+        <span className="text-lg sm:text-2xl font-bold text-[#579bf7] cursor-pointer" onClick={goToHome}>
           MernHolidays.com
         </span>
         {isLogin ? (
           <div className="space-x-8">
-            <Link to={"/idkk"} className="px-2 py-1 inline-block rounded-sm text-md font-bold bg-[#579bf7] text-white hover:scale-95 active:scale-105   transition-all duration-150">
+            <Link to={"/booked-hotels"} className="px-2 py-1 inline-block rounded-sm text-md font-bold bg-[#579bf7] text-white hover:scale-95 active:scale-105   transition-all duration-150">
               My Bookings
             </Link>
             <Link to={"/my-hotels"} className="px-2 py-1 inline-block rounded-sm text-md font-bold bg-[#579bf7] text-white hover:scale-95 active:scale-105   transition-all duration-150">

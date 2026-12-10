@@ -53,7 +53,7 @@ router.post(
   ],
   async (req: Request, res: Response) => {
     try {
-      console.log("RESTRT")
+      console.log("RESTRT");
       const error = validationResult(req);
       if (!error.isEmpty) {
         return res.status(400).json({
@@ -110,38 +110,12 @@ router.get("/get-hotels", verifyToken, async (req: Request, res: Response) => {
   }
 });
 
-router.get("/:id", verifyToken, async (req: Request, res: Response) => {
-  const id = req.params.id;
-
-  if (!id) {
-    return res.status(400).json({
-      message: "Please provide hoted id",
-    });
-  }
-
-  try {
-    const hotel = await Hotel.findOne({
-      _id: id,
-      userId: req.userId,
-    });
-
-    res.json(hotel);
-  } catch (error) {
-    console.log(error);
-
-    res.status(500).json({
-      message: "SERVER ERROR",
-    });
-  }
-});
-
 router.put(
   "/edit-hotel/:id",
   verifyToken,
   upload.array("imageFiles", 6),
   async (req: Request, res: Response) => {
-
-    let uploadImages:cloudinary.UploadApiResponse[] = [];
+    let uploadImages: cloudinary.UploadApiResponse[] = [];
     try {
       const hotelId = req.params.id as string;
       const userId = req.userId;
@@ -200,10 +174,9 @@ router.put(
 
       res.status(200).json(hotel);
     } catch (error) {
-      
       uploadImages.forEach((img) => {
         cloudinary.v2.uploader.destroy(img.public_id);
-      })
+      });
 
       res.status(500).json({
         message: "SERVER ERROR",
@@ -212,6 +185,62 @@ router.put(
   },
 );
 
+router.get(
+  "/booked-hotels",
+  verifyToken,
+  async (req: Request, res: Response) => {
+    const user = req.userId;
+
+    try {
+      const bookedHotels = await Hotel.find({
+        bookings: { $elemMatch: { userId: user } },
+      });
+      // console.log(bookedHotels);
+      const myBookedHotels = bookedHotels.map((val) => {
+        const myHotels = val.bookings.filter(booked => booked.userId === user);
+
+        const result:HotelType = {
+          ...val.toObject(),
+          bookings: myHotels
+        }
+
+        return result
+      })
+      console.log('BOOKES', myBookedHotels)
+      res.json(myBookedHotels);
+    } catch (error) {
+      console.log("MY BOOKED HOTELS API", error);
+      res.status(500).json({
+        message: "SERVER ERROR",
+      });
+    }
+  },
+);
+
+router.get("/:id", verifyToken, async (req: Request, res: Response) => {
+  const id = req.params.id;
+
+  if (!id) {
+    return res.status(400).json({
+      message: "Please provide hoted id",
+    });
+  }
+
+  try {
+    const hotel = await Hotel.findOne({
+      _id: id,
+      userId: req.userId,
+    });
+
+    res.json(hotel);
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      message: "SERVER ERROR",
+    });
+  }
+});
 async function uploadImage(images: Express.Multer.File[]) {
   const uploadPromise = images.map(async (imgUrl) => {
     const b64 = imgUrl.buffer.toString("base64");

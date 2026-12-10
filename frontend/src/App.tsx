@@ -11,6 +11,7 @@ import Search from "./pages/Search";
 import Hotel from "./pages/Hotel";
 import HomePage from "./pages/HomePage";
 import OrderConfirmation from "./pages/OrderConfirmation";
+import MyBookedHotels from "./pages/MyBookedHotels";
 
 function App() {
   const { isLogin, isAuthLoading } = useAppContext();
@@ -85,6 +86,19 @@ function App() {
             isLogin ? (
               <Layout>
                 <MyHotel />
+              </Layout>
+            ) : (
+              <Navigate to={"/"} />
+            )
+          }
+        />
+
+        <Route
+          path="/booked-hotels"
+          element={
+            isLogin ? (
+              <Layout>
+                <MyBookedHotels />
               </Layout>
             ) : (
               <Navigate to={"/"} />

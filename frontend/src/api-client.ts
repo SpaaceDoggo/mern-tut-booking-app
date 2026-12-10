@@ -250,3 +250,16 @@ export const createBooking = async (formData: BookingFormData) => {
     throw new Error("Error in creating booking");
   }
 }
+
+export const getMyBookedHotels = async () => {
+  const res = await fetch(`${API_URL}/api/my-hotels/booked-hotels`, {
+    method: "GET",
+    credentials: 'include'
+  });
+
+  if(!res.ok){
+    throw new Error("Error in getting my booked hotels");
+  }
+
+  return res.json();
+}
